@@ -6,6 +6,35 @@
 (function () {
   'use strict';
 
+  /* ---------- 0. Intro de bienvenida ----------
+     Solo existe en la portada. Se cierra sola, o antes si el visitante
+     hace clic, pulsa una tecla o empieza a desplazarse. Se recuerda
+     durante la visita para no repetirla al volver al inicio. */
+  var intro = document.getElementById('intro');
+
+  if (intro && !document.documentElement.classList.contains('sin-intro')) {
+    var htmlEl = document.documentElement;
+    var cerrada = false;
+    htmlEl.style.overflow = 'hidden';
+
+    var cerrarIntro = function () {
+      if (cerrada) { return; }
+      cerrada = true;
+      intro.classList.add('is-cerrando');
+      htmlEl.style.overflow = '';
+      try { sessionStorage.setItem('fb-intro', '1'); } catch (e) { /* modo privado */ }
+      window.setTimeout(function () {
+        if (intro.parentNode) { intro.parentNode.removeChild(intro); }
+      }, 1100);
+    };
+
+    window.setTimeout(cerrarIntro, 3200);
+    intro.addEventListener('click', cerrarIntro);
+    window.addEventListener('keydown', cerrarIntro, { once: true });
+    window.addEventListener('wheel', cerrarIntro, { once: true, passive: true });
+    window.addEventListener('touchstart', cerrarIntro, { once: true, passive: true });
+  }
+
   /* ---------- 1. Menú móvil ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.nav');

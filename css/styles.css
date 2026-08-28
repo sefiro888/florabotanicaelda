@@ -1196,6 +1196,103 @@ p:last-child { margin-bottom: 0; }
 .table-soft tbody th { color: var(--brown-dark); font-size: .95rem; letter-spacing: .02em; text-transform: none; }
 .table-wrap { overflow-x: auto; }
 
+/* ---------- 17 ter. Intro de bienvenida ----------
+   Cortina de apertura de la portada: logotipo, filete y una frase.
+   Dura menos de tres segundos, se puede saltar con un clic o una tecla y
+   solo aparece una vez por visita. Sin JavaScript no se muestra nunca. */
+.intro { display: none; }
+
+.js:not(.sin-intro) .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 32px;
+  text-align: center;
+  background: var(--ivory);
+  cursor: pointer;
+  transition: opacity 1s var(--ease), visibility 1s var(--ease);
+}
+
+/* Grano cálido muy sutil, para que el marfil no quede plano */
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(137, 148, 135, .07), transparent 46%),
+    radial-gradient(circle at 78% 74%, rgba(222, 214, 206, .5), transparent 52%);
+  pointer-events: none;
+}
+
+.intro.is-cerrando { opacity: 0; visibility: hidden; }
+
+.intro__logo {
+  width: min(220px, 52vw);
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: translateY(14px) scale(.97);
+  animation: intro-logo 1.5s var(--ease) .15s forwards;
+}
+
+/* Filete que se abre bajo el logotipo */
+.intro__rule {
+  width: 0;
+  height: 1px;
+  margin: 26px 0 22px;
+  background: var(--sage);
+  opacity: .5;
+  animation: intro-rule 1.3s var(--ease) .95s forwards;
+}
+
+.intro__frase {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3.4vw, 2.05rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--taupe);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: intro-frase 1.4s var(--ease) 1.15s forwards;
+}
+
+.intro__pie {
+  position: absolute;
+  bottom: 34px;
+  font-size: .66rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  opacity: 0;
+  animation: intro-pie 1.2s var(--ease) 2s forwards;
+}
+
+@keyframes intro-logo {
+  to { opacity: 1; transform: none; }
+}
+@keyframes intro-rule {
+  to { width: clamp(80px, 26vw, 190px); }
+}
+@keyframes intro-frase {
+  to { opacity: 1; transform: none; }
+}
+@keyframes intro-pie {
+  to { opacity: .5; }
+}
+
+/* Quien haya pedido menos movimiento no ve la cortina */
+@media (prefers-reduced-motion: reduce) {
+  .js:not(.sin-intro) .intro { display: none; }
+}
+
 /* ---------- 18. Animaciones de aparición ---------- */
 /* La ocultación inicial solo se aplica si JavaScript está activo (clase .js
    en <html>). Sin JS el contenido se ve siempre: nunca una página en blanco. */

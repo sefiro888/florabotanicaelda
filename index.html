@@ -23,7 +23,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+document.documentElement.classList.add('js');
+/* Si ya se ha visto la intro en esta visita, se marca antes de pintar
+   para que no llegue a aparecer ni un instante. */
+try { if (sessionStorage.getItem('fb-intro')) document.documentElement.classList.add('sin-intro'); }
+catch (e) { document.documentElement.classList.add('sin-intro'); }
+</script>
 <link rel="stylesheet" href="css/styles.css">
 
 <script type="application/ld+json">
@@ -74,6 +80,14 @@
 </script>
 </head>
 <body>
+
+<!-- ===================== INTRO DE BIENVENIDA ===================== -->
+<div class="intro" id="intro" role="presentation" aria-hidden="true">
+  <img class="intro__logo" src="assets/images/logo-flora-botanica.jpg" alt="" width="240" height="240">
+  <span class="intro__rule"></span>
+  <p class="intro__frase">Lo natural no necesita adornos</p>
+  <span class="intro__pie">Flora Botánica · Elda</span>
+</div>
 
 <!-- ===================== CABECERA ===================== -->
 <header class="site-header">

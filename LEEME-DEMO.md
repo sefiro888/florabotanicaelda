@@ -33,6 +33,21 @@ assets/icons/         Favicon y ornamentos botánicos en SVG
 LEEME-DEMO.md         Este documento
 ```
 
+### Intro de bienvenida
+
+La portada abre con una cortina a pantalla completa: el logotipo aparece con un fundido, se despliega un filete verde salvia y entra la frase **«Lo natural no necesita adornos»**, en cursiva serif. Recoge lo que la propia clienta dice de su estilo: *natural, orgánico y nada recargado*.
+
+Está pensada para no molestar:
+
+- Dura **3,2 segundos** y se cierra sola con un fundido suave.
+- Se salta con un clic, una tecla, la rueda del ratón o el primer deslizamiento en móvil.
+- **Solo aparece una vez por visita.** Si el visitante vuelve al inicio desde otra página, no la vuelve a ver (se recuerda con `sessionStorage`).
+- Está solo en `index.html`, no en el resto de páginas.
+- No la ven quienes tienen activado el ajuste del sistema de «reducir movimiento», ni quien navegue sin JavaScript.
+- Es decorativa: lleva `aria-hidden`, así que los lectores de pantalla la ignoran y no afecta al SEO.
+
+Para cambiar la frase, se edita `.intro__frase` en `index.html`. Para quitar la intro por completo, basta con borrar el bloque `<div class="intro">` de `index.html`.
+
 ### Detalles botánicos
 
 La web lleva dos ornamentos propios, dibujados en SVG de línea fina y en verde salvia:
