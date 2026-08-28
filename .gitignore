@@ -1,0 +1,10 @@
+# Configuración local del entorno de desarrollo
+.claude/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Copias de seguridad
+*.bak

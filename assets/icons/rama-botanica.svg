@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 430" fill="none" stroke="#899487" stroke-width="1.6" stroke-linecap="round">
+  <!-- Tallo principal -->
+  <path d="M85 425 C82 350 88 285 85 215 C82 145 88 75 85 8"/>
+
+  <!-- Hojas del lado izquierdo -->
+  <g>
+    <path d="M83 380 C62 378 44 368 34 352 C52 344 72 350 83 366Z"/>
+    <path d="M83 373 C70 368 58 361 48 353" stroke-width="1"/>
+
+    <path d="M85 305 C64 303 46 293 36 277 C54 269 74 275 85 291Z"/>
+    <path d="M85 298 C72 293 60 286 50 278" stroke-width="1"/>
+
+    <path d="M84 230 C63 228 45 218 35 202 C53 194 73 200 84 216Z"/>
+    <path d="M84 223 C71 218 59 211 49 203" stroke-width="1"/>
+
+    <path d="M86 155 C65 153 47 143 37 127 C55 119 75 125 86 141Z"/>
+    <path d="M86 148 C73 143 61 136 51 128" stroke-width="1"/>
+
+    <path d="M85 82 C67 80 52 72 43 58 C59 51 76 57 85 71Z"/>
+    <path d="M85 76 C74 71 64 65 55 58" stroke-width="1"/>
+  </g>
+
+  <!-- Hojas del lado derecho -->
+  <g>
+    <path d="M86 342 C107 340 125 330 135 314 C117 306 97 312 86 328Z"/>
+    <path d="M86 335 C99 330 111 323 121 315" stroke-width="1"/>
+
+    <path d="M85 267 C106 265 124 255 134 239 C116 231 96 237 85 253Z"/>
+    <path d="M85 260 C98 255 110 248 120 240" stroke-width="1"/>
+
+    <path d="M87 192 C108 190 126 180 136 164 C118 156 98 162 87 178Z"/>
+    <path d="M87 185 C100 180 112 173 122 165" stroke-width="1"/>
+
+    <path d="M85 118 C104 116 120 107 129 92 C113 85 95 91 85 105Z"/>
+    <path d="M85 112 C97 107 108 101 117 93" stroke-width="1"/>
+
+    <path d="M86 48 C102 46 115 38 123 26 C109 20 94 25 86 37Z"/>
+    <path d="M86 43 C96 39 105 33 113 27" stroke-width="1"/>
+  </g>
+
+  <!-- Brote superior -->
+  <path d="M85 20 C81 12 82 5 86 1 C90 6 90 13 85 20Z"/>
+</svg>
